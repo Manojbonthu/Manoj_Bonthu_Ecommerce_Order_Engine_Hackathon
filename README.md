@@ -1,31 +1,43 @@
-# 🛒 Distributed E-Commerce Order Engine
+# E-Commerce Order Engine
 
-A robust, scalable backend engine for an e-commerce platform, built as a menu-driven CLI application in Python. Simulates real-world e-commerce behaviors including concurrency, payment failures, rollbacks, fraud detection, and more.
+A backend engine for an e-commerce platform, built as a menu-driven CLI app in Python. It simulates the messy real-world stuff — concurrent users fighting over the last item in stock, payments that randomly fail, automatic rollbacks, fraud detection, and more.
 
 ---
 
-## 🚀 How to Run
+## How to run
 
 **Requirements:** Python 3.8+
 
-```bash
-# Clone the repo
-git clone https://github.com/<YourName>/EcommerceOrderEngine_Hackathon.git
-cd EcommerceOrderEngine_Hackathon
+**Step 1 — Download the code**
 
-# Run directly — no external dependencies needed
+Go to the GitHub repository, click the green **Code** button, and select **Download ZIP**. Once downloaded, extract (unzip) the folder anywhere on your computer.
+
+**Step 2 — Open the project folder**
+
+After unzipping, open the extracted folder. You should see files like `main.py`, `README.md`, and folders like `core/`, `services/`, etc. Make sure you're inside that folder before running anything — not one level above it.
+
+**Step 3 — Open a terminal in that folder**
+
+- On Windows: right-click inside the folder → "Open in Terminal" (or open Command Prompt and `cd` into it)
+- On Mac/Linux: right-click → "Open Terminal Here"
+
+**Step 4 — Run the app**
+
+```bash
 python main.py
 ```
 
-> Tip: Choose option **20 (Seed Demo Data)** first to load sample products instantly.
+No installs needed. No `pip install`. It just runs.
+
+> Once it starts, choose **option 20 (Seed demo data)** first — it loads sample products so you're not starting from scratch.
 
 ---
 
-## 📁 Project Structure
+## Project structure
 
 ```
 EcommerceOrderEngine/
-├── main.py                        # CLI menu entry point
+├── main.py                        # CLI entry point
 ├── README.md
 ├── models/
 │   ├── product.py                 # Product dataclass
@@ -33,76 +45,79 @@ EcommerceOrderEngine/
 │   ├── order.py                   # Order dataclass + state machine
 │   └── reservation.py             # Stock reservation with TTL
 ├── services/
-│   ├── product_service.py         # Task 1, 10 — product management
-│   ├── cart_service.py            # Task 2, 3 — cart + reservation
-│   ├── order_service.py           # Task 5, 7, 8, 11, 12, 14, 17, 19
-│   ├── payment_service.py         # Task 6 — payment simulation
-│   ├── return_service.py          # Task 13 — returns & refunds
-│   └── concurrency_sim.py         # Task 4 — threading simulation
+│   ├── product_service.py         # Product management
+│   ├── cart_service.py            # Cart + reservations
+│   ├── order_service.py           # Placing, viewing, cancelling orders
+│   ├── payment_service.py         # Payment simulation with retries
+│   ├── return_service.py          # Returns and refunds
+│   └── concurrency_sim.py         # Threading simulation
 ├── core/
-│   ├── audit_logger.py            # Task 16 — immutable logs
-│   ├── lock_manager.py            # Task 4 — per-product locks
-│   ├── transaction.py             # Task 7 — rollback context manager
-│   ├── event_queue.py             # Task 14 — event-driven system
-│   ├── discount_engine.py         # Task 9 — coupons & discounts
-│   ├── fraud_detector.py          # Task 17 — fraud detection
-│   ├── idempotency.py             # Task 19 — duplicate order prevention
-│   ├── failure_injector.py        # Task 18 — chaos/failure injection
-│   └── reservation_expiry.py      # Task 15 — TTL-based expiry
+│   ├── audit_logger.py            # Immutable append-only logs
+│   ├── lock_manager.py            # Per-product locks
+│   ├── transaction.py             # Rollback context manager
+│   ├── event_queue.py             # Event-driven pub/sub
+│   ├── discount_engine.py         # Coupons and discounts
+│   ├── fraud_detector.py          # Fraud flagging
+│   ├── idempotency.py             # Duplicate order prevention
+│   ├── failure_injector.py        # Chaos / failure injection
+│   └── reservation_expiry.py      # TTL-based expiry (background thread)
 └── data/
-    └── store.py                   # In-memory data store (single source of truth)
+    └── store.py                   # In-memory data store
 ```
 
 ---
 
-## ✅ Features Implemented
+## What's inside
 
-| Task | Feature | Implementation |
-|------|---------|----------------|
-| 1 | Product Management | `product_service.py` |
-| 2 | Multi-User Cart System | `cart_service.py` |
-| 3 | Real-Time Stock Reservation | `cart_service.py` + `reservation.py` |
-| 4 | Concurrency Simulation | `lock_manager.py` + `concurrency_sim.py` |
-| 5 | Order Placement Engine | `order_service.py` |
-| 6 | Payment Simulation (retry) | `payment_service.py` |
-| 7 | Transaction Rollback | `transaction.py` (context manager) |
-| 8 | Order State Machine | `order.py` (VALID_TRANSITIONS dict) |
-| 9 | Discount & Coupon Engine | `discount_engine.py` |
-| 10 | Inventory Alert System | `product_service.low_stock_alert()` |
-| 11 | Order Management | `order_service.view_all_orders()` |
-| 12 | Order Cancellation | `order_service.cancel_order()` |
-| 13 | Return & Refund System | `return_service.py` |
-| 14 | Event-Driven System | `event_queue.py` |
-| 15 | Reservation Expiry | `reservation_expiry.py` (background thread) |
-| 16 | Audit Logging | `audit_logger.py` (immutable append) |
-| 17 | Fraud Detection | `fraud_detector.py` |
-| 18 | Failure Injection | `failure_injector.py` |
-| 19 | Idempotency Handling | `idempotency.py` |
-| 20 | Microservice Simulation | Modular services with loose coupling |
+| # | Feature | Where to find it |
+|---|---------|-----------------|
+| 1 | Product management | `product_service.py` |
+| 2 | Multi-user cart system | `cart_service.py` |
+| 3 | Real-time stock reservation | `cart_service.py` + `reservation.py` |
+| 4 | Concurrency simulation | `lock_manager.py` + `concurrency_sim.py` |
+| 5 | Order placement | `order_service.py` |
+| 6 | Payment simulation with retries | `payment_service.py` |
+| 7 | Transaction rollback | `transaction.py` |
+| 8 | Order state machine | `order.py` |
+| 9 | Discounts and coupons | `discount_engine.py` |
+| 10 | Low stock alerts | `product_service.low_stock_alert()` |
+| 11 | Order listing and filters | `order_service.view_all_orders()` |
+| 12 | Order cancellation | `order_service.cancel_order()` |
+| 13 | Returns and refunds | `return_service.py` |
+| 14 | Event-driven system | `event_queue.py` |
+| 15 | Reservation expiry | `reservation_expiry.py` |
+| 16 | Audit logging | `audit_logger.py` |
+| 17 | Fraud detection | `fraud_detector.py` |
+| 18 | Failure injection | `failure_injector.py` |
+| 19 | Idempotency | `idempotency.py` |
+| 20 | Modular microservice-style design | Across all services |
 
 ---
 
-## 🧠 Design Approach
+## How it works
 
-### Architecture
-- **Microservice-style modules**: Each concern (Product, Cart, Order, Payment) is its own service with no direct cross-imports — only through well-defined function calls.
-- **Single in-memory store** (`data/store.py`): Acts as a shared database. All services read/write here, making state easy to inspect.
+### One in-memory store
 
-### Key Design Patterns
+`data/store.py` acts as the shared database. All services read and write here, which keeps state easy to inspect and reason about. No external DB needed — though swapping it for SQLite or Redis would be straightforward.
 
-#### 1. Concurrency — Per-Product Locks
-Each product gets its own `threading.Lock()`. When two users try to reserve the same product simultaneously, only one acquires the lock. The other either waits briefly or gets a "try again" response.
+### Concurrency — per-product locks
 
-#### 2. Atomic Transactions — Context Manager Rollback
-`TransactionContext` records each completed step with an undo lambda. If any step raises an exception, `__exit__` calls `rollback()` in LIFO order:
+Each product gets its own `threading.Lock()`. When two users try to reserve the same item at the same time, only one gets through. The other either waits briefly or gets a "try again" response. You can watch this play out live with option 16.
+
+### Rollbacks — context manager
+
+`TransactionContext` records each step along with an undo function. If anything goes wrong mid-way, it unwinds in reverse order:
+
 ```
-Stock Reserved ✅ → Order Created ✅ → Payment Failed ❌
-                                         ↓ rollback
-                          Delete order ← Restore stock
+Stock reserved ✅ → Order created ✅ → Payment failed ❌
+                                            ↓ rollback
+                             Delete order ← Restore stock
 ```
 
-#### 3. Order State Machine
-A dictionary of valid transitions enforces lifecycle rules:
+### Order state machine
+
+Valid transitions are defined in a dictionary. The engine won't let you jump to an invalid state:
+
 ```python
 VALID_TRANSITIONS = {
     "CREATED":         ["PENDING_PAYMENT", "CANCELLED"],
@@ -111,44 +126,45 @@ VALID_TRANSITIONS = {
     ...
 }
 ```
-Any invalid transition returns `False` and is blocked.
 
-#### 4. Event-Driven System
-Events like `ORDER_CREATED`, `PAYMENT_SUCCESS` are emitted into a queue. Registered handlers process them in FIFO order. A handler failure stops the chain.
+### Events
 
-#### 5. Idempotency
-Order placement keys are SHA-256 hashes of `(user_id + sorted cart items)`. Submitting the same cart twice returns the existing order ID instead of creating a duplicate.
+Actions like placing an order or processing a payment emit events into a queue. Registered handlers pick them up in order and do their thing — printing logs, updating state, etc.
 
----
+### Idempotency
 
-## 📌 Assumptions
-
-1. **No persistent storage** — all data is in-memory and resets on restart. (Easily replaceable with SQLite or Redis.)
-2. **Payment is simulated** — 70% random success rate with up to 3 retry attempts.
-3. **Reservation TTL** is 5 minutes (configurable in `reservation_expiry.py`).
-4. **Fraud detection** flags users placing 3+ orders within 60 seconds, or placing high-value orders (≥ ₹5000). Flagging is a warning — it does not block the order.
-5. **Failure injection** applies a configurable probability (default 40%) to payment, order creation, and inventory update steps.
-6. **Coupons are case-insensitive** and applied after automatic discounts.
+Order keys are SHA-256 hashes of the user ID plus their cart contents. If you submit the same cart twice, you get back the existing order instead of a duplicate.
 
 ---
 
-## 🎮 Quick Demo Walkthrough
+## A few things to know
+
+- **No persistence** — everything lives in memory and resets when you restart. Intentional for the hackathon scope.
+- **Payment success rate** is 70% with up to 3 retry attempts.
+- **Reservation TTL** is 5 minutes. After that, reserved stock is released automatically.
+- **Fraud detection** flags users who place 3+ orders in 60 seconds, or place any order worth ₹5000 or more. It's a warning — orders still go through.
+- **Failure injection** hits payment, order creation, and inventory updates with a configurable failure rate (default 40%). Toggle it on from option 18.
+- **Coupons** are case-insensitive and stack on top of any automatic discounts.
+
+---
+
+## Quick demo
 
 ```
-1. Run: python main.py
-2. Choose 20 → Seed demo products
-3. Choose 4  → Add to cart (User: alice, Product: P001, Qty: 2)
-4. Choose 8  → Apply coupon SAVE10
-5. Choose 7  → View cart (see discount preview)
-6. Choose 9  → Place order
-7. Choose 12 → View all orders
-8. Choose 16 → Simulate 3 concurrent users on P002
-9. Choose 18 → Enable failure mode, then try placing another order
-10. Choose 17 → View full audit log
+1.  python main.py
+2.  Option 20  →  seed demo products
+3.  Option 4   →  add to cart  (user: alice, product: P001, qty: 2)
+4.  Option 8   →  apply coupon SAVE10
+5.  Option 7   →  view cart (discount preview shows here)
+6.  Option 9   →  place order
+7.  Option 12  →  view all orders
+8.  Option 16  →  simulate 3 concurrent users on P002
+9.  Option 18  →  enable failure mode, then try placing another order
+10. Option 17  →  view the full audit log
 ```
 
 ---
 
-## 👤 Author
+## Author
 
-Built for the Distributed E-Commerce Order Engine Hackathon Challenge.
+Manoj Bonthu
